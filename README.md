@@ -1,7 +1,7 @@
 ![Chicago skyline with knowledge graph connections — Kevin Zhu](https://raw.githubusercontent.com/Kev1nzzy/Kev1nzzy.github.io/main/banner.jpeg)
 
 # Kevin Zhu
-### Applied AI · Data Engineering · Quantitative Research
+### Data Analytics · Data Engineering · Applied AI
 **MS in Applied Data Science, University of Chicago · Expected May 2028**
 
 [Portfolio](https://kev1nzzy.github.io) · [LinkedIn](https://www.linkedin.com/in/kevin-zhu-32856b3a3/) · [Email](mailto:kev1nz@uchicago.edu) · [Résumé (PDF)](https://kev1nzzy.github.io/Kevin-Zhu-Resume.pdf)
@@ -10,17 +10,22 @@ I’m Zhenyu (Kevin) Zhu, a data science graduate student in Chicago. I work wit
 
 My background combines applied AI research with internships in investment research, technology, and banking. I’m interested in data, analytics, applied AI, and quantitative roles, and I’m looking for Summer 2027 internships in Chicago.
 
-**Currently building:** a 6 TB GCP → Snowflake pipeline for Chicago health-price data.
+**Just completed:** led a 4-person team building a 10.7 TB GCP → Snowflake pipeline that benchmarks Chicago health-care prices ([repository](https://github.com/ChrisgwTang/chicago-health-price-benchmarking)).
 
 ## Selected work
 
-### Chicago health price benchmarking · *in progress*
-A cloud data engineering project (4-person team) that makes public insurer price-transparency data usable for comparing negotiated rates across insurers, networks, and Chicago facilities.
+### Chicago health price benchmarking · *completed December 2026*
+I led a 4-person team that turned 48 public insurer price-transparency files (UMR and BCBSIL) into a benchmark employers and employees can use to compare negotiated rates across insurers, networks, and Chicago providers. · [Repository](https://github.com/ChrisgwTang/chicago-health-price-benchmarking)
 
-- Co-building a **GCP-to-Snowflake pipeline** that streams **6 TB** of price-transparency files through Cloud Storage and Cloud SQL into a Snowflake **star schema with SCD2 history** and reconciled, re-runnable loads.
-- Leading exploratory analysis of negotiated rates to measure price dispersion, plus the serving layer: a **Streamlit dashboard** for employers and employees and an **MCP server** that lets Claude query the data in plain English.
+- **Pipeline (team):** streamed and parsed **10.7 TB** of decoded JSON (0.54 TB compressed) through Cloud Storage and Cloud SQL into a reconciled **Snowflake star schema** with an SCD2 provider dimension and idempotent MERGE loads — **79.8M fact rows**; 99.998% of 36,474 Chicago NPIs matched.
+- **Serving layer (mine):** five pre-aggregated Snowflake benchmark tables, rebuilt idempotently, so the app and Claude answer in **under a second** instead of 3.4 s.
+- **Like-for-like prices (mine):** tagged every price by component and setting. A naive comparison put BCBSIL at 0.38× UMR for an MRI brain; the aligned comparison shows **1.32×**.
+- **Streamlit app and MCP server (mine):** employer benchmark, employee provider lookup, and data-coverage pages; five read-only Claude tools running parameterized SQL through a SELECT-only Snowflake role.
+- **Reliability (mine):** Cloud SQL (PostgreSQL 16) operational store with a transactional audit trail, 24/24 serving-layer checks, Docker / docker-compose, and **51 pytest tests**.
 
-University of Chicago, Cloud-Native Data Engineering final project · October–December 2026 (expected).
+**Finding:** at the same Chicago providers, BCBSIL PPO pays more than UMR Choice Plus for every comparable service (MRI brain 1.32×, colonoscopy 1.16–1.31×, office visit 1.14–1.28×), and within a UMR network the 90th-percentile provider costs 2.4–3.4× the 10th.
+
+University of Chicago, Cloud-Native Data Engineering (ADSP 31011) · Autumn 2026.
 
 ### Graph-rationale-guided RAG for medical question answering
 Developed a research framework combining UMLS–Neo4j knowledge graphs, multi-source retrieval, hallucination detection, and QLoRA. Evaluated on MedQA, MedMCQA, and RareDisease-MedQuAD. The project reported 10–12% higher accuracy, approximately 20% lower hallucination rates, and over 80% graph fidelity.
@@ -50,14 +55,16 @@ Built a RAG assistant on the UnivAI platform with **LangChain, Haystack, reranki
 
 | Area | Technologies |
 | --- | --- |
-| Programming & analytics | Python · SQL · R · MySQL · Excel |
-| AI & machine learning | PyTorch · Transformers · LLMs · RAG · QLoRA |
-| Knowledge & retrieval | Neo4j · Knowledge graphs · LangChain · Haystack · MCP |
-| Cloud & data engineering | GCP (Cloud Storage, Cloud SQL) · Snowflake · Apache Flink · ELK · Filebeat · Streamlit · DBeaver · Datart |
+| Programming & analytics | Python (Pandas, NumPy) · SQL · R · Excel · SPSS |
+| Cloud & data engineering | GCP (Cloud Storage, Cloud SQL) · Snowflake · PostgreSQL · MySQL · Docker / docker-compose · pytest · Apache Flink · ELK · Filebeat · DBeaver · Git · Linux |
+| Visualization & BI | Streamlit · Altair · Tableau · Datart · Matplotlib · Seaborn |
+| Modeling | XGBoost · Random Forest · K-means / RFM segmentation · Monte Carlo · SHAP · Integer programming |
+| AI & machine learning | LLMs · RAG · MCP servers · PyTorch · Transformers · QLoRA |
+| Knowledge & retrieval | Neo4j · Knowledge graphs · LangChain · Haystack |
 
 ## Education
 
-- **University of Chicago** — MS in Applied Data Science, Sep 2026–May 2028 (expected). Coursework: Cloud-Native Data Engineering, Statistical Models, R for Data Science.
+- **University of Chicago** — MS in Applied Data Science, Sep 2026–May 2028 (expected). Coursework: Cloud-Native Data Engineering, Statistical Models, R for Data Science; 2027: Machine Learning I & II, Time Series.
 - **Virginia Tech** — BS in Business Administration, Entrepreneurship, Innovation & Technology Management, Sep 2022–Jun 2026. Joint program with Xidian University. GPA: 3.8/4.0.
 - **Xidian University** — B.Mgt. in Big Data Management & Application, Sep 2022–Jun 2026. Joint program with Virginia Tech. GPA: 3.8/4.0. 2023 School Scholarship, top 6%.
 
